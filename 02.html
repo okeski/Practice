@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Circle functions</title>
+  </head>
+  <body>
+    <canvas id="canvas" height="400" width="400"></canvas>
+
+    <script>
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2;
+
+      // Circle that draws//
+      const circle = function (x, y, radius) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, Math.PI*2, false);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'green';
+      circle(25, 25, 20);
+      
+      //Circle that fills//
+      const fillCircle = function(x, y, radius, fillColor) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, Math.PI*2, false);
+        ctx.fillStyle = fillColor;
+        ctx.fill();
+      }
+
+      fillCircle(60, 90, 50, 'yellow ');
+
+
+      //Circle thet draws and fills//
+      const circle1 = function (x, y, radius, fillCircle) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, Math.PI*2, false);
+        if(fillCircle){
+          ctx.fill();
+        } else{
+          ctx.stroke();
+        }
+      };
+
+      ctx.strokeStyle = 'black';
+      ctx.fillStyle = 'blue';
+
+      circle1(130, 40, 30, true);
+      circle1(160, 130, 50, false);
+    </script>
+  </body>
+</html>

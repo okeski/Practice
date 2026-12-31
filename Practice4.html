@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Snake Game Parts</title>
+  </head>
+  <body>
+    <canvas id="canvas" width="300" height="300"></canvas>
+
+    <script>
+      let canvas = document.getElementById('canvas');
+      let ctx = canvas.getContext('2d');
+
+      let width = canvas.width;
+      let height = canvas.height;
+
+      ctx.strokeRect(0, 0, width, height)
+
+      let blockSize = 10;
+      const widthInBlocks = width/blockSize;
+      const heightInBlocks = height/blockSize;
+
+      let Block = function(col, row){
+        this.col = col;
+        this.row = row;
+      };
+
+      // Adding draw square method//
+      Block.prototype.drawSquare = function(color){
+        var x = this.col*blockSize;
+        var y = this.row*blockSize;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, blockSize, blockSize);
+      }
+
+      let sampleBlock1 = new Block(29, 29);
+      sampleBlock1.drawSquare('purple');
+
+      let sampleBlock2 = new Block(0, 0);
+      sampleBlock2.drawSquare('yellow');
+
+
+      //creating the circle function//
+      const circle = function(x, y, radius, fillCircle){
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI*2, false);
+        if(fillCircle){
+          ctx.fill()
+        }else{
+          ctx.stroke();
+        }
+      }
+
+      // Adding draw circle method// 
+      Block.prototype.drawCircle = function(color){
+        var centerX = this.col*blockSize + blockSize/2;
+        var centerY = this.row*blockSize + blockSize/2;
+        ctx.fillStyle = color;
+        circle(centerX, centerY, blockSize/2, true);
+      }
+
+      let sampleCircle = new Block(4, 3);
+      sampleCircle.drawCircle('blue');
+
+      // Writing the apple constructor and drawing it//
+      let Apple = function(){
+        this.position = new Block(10, 10);
+      }
+      Apple.prototype.draw = function(){
+        this.position.drawCircle('red');
+      }
+
+      //Moving the apple//
+      Apple.prototype.move = function(){
+        let randomCol = Math.floor(Math.random() * (widthInBlocks - 2));
+        let randomRow = Math.floor(Math.random() *(heightInBlocks - 2));
+        this.position = new Block(randomCol, randomRow);
+      }
+
+      var apple = new Apple();
+      apple.draw();
+      apple.draw()
+
+      //Adding the equal method//
+      Block.prototype.equal = function(otherBlock){
+        return this.col === otherBlock.col && this.row === otherBlock.row;
+      }
+
+      // Creating the snake//
+      let Snake = function(){
+        this.segments = [
+          new Block(7, 5),
+          new Block(6, 5),
+          new Block(5, 5)
+        ];
+        this.direction = 'right';
+        this.nextDirection = 'right';
+      }
+
+      // Draw a square for each segment of snake body//
+
+      /*
+      Snake.prototype.draw = function(){
+        for(i=0; i<this.segments.length; i++){
+          this.segments[i].drawSquare(green);
+        }
+      }
+      */
+
+      Snake.prototype.draw = function(){
+        this.segments[0].drawSquare('LimeGreen');
+        let isEvenSegment = false;
+
+        for(i=1; i<this.segments.length; i++){
+          if(isEvenSegment){
+            this.segments[i].drawSquare('blue');
+          }else {
+            this.segments[i].drawSquare('Yellow');
+          }
+
+          isEvenSegment = !isEvenSegment; // Next segment will be odd
+        }
+      };
+
+      
+
+      // Moving the Snake//
+      Snake.prototype.move = function(){
+        const head = this.segments[0];
+        let newHead;
+
+        this.direction = this.nextDirection;
+
+        if(this.direction === 'right'){
+          newHead = new Block(head.col + 1, head.row);
+        }else if(this.direction === 'down'){
+          newHead = new Block(head.col, head.row + 1);
+        }else if(this.direction === 'left'){
+          newHead = new Block(head.col - 1, head.row);
+        } else if(this.direction === 'up'){
+          newHead = new Block(head.col, head.row - 1);
+        }
+
+        if(this.checkCollision(newHead)){
+          gameOver();
+          return;
+        }
+
+        this.segments.unshift(newHead); // adds new head to snake//
+
+        if(){
+          score++;
+        }else{
+          this.segments.pop();
+        }
+      }
+
+      //Check if snake's new head has collided with wall or itself//
+      Snake.prototype.checkCollision = function(head){
+        let leftCollision = (head.col === 0);
+        let topCollision = (head.row === 0);
+        let rightCollision = (head.col === widthInBlocks - 1);
+        let bottomCollision = (head.row === heightInBlocks - 1);
+
+        let wallCollision = leftCollision || topCollision || rightCollision || bottomCollision;
+
+        let selfCollision = false;
+
+        for(i=0; i<this.segments.length; i++){
+          if(head.equal(this.segments[i])){
+            selfCollision = true;
+          }
+        }
+        return wallCollision || selfCollision;
+      };
+
+      //Set snake's next direction based on keyboard//
+      Snake.prototype.setDiretion = function(newDirection){
+        if(this.direction === 'up' && newDirection === 'down'){
+          return;
+        }else if (this.direction === 'right' && newDirection === 'left'){
+          return;
+        }else if (this.direction === 'down' && newDirection === 'up'){
+          return;
+        }else if(this.direction === 'left' && newDirection === 'right'){
+          return;
+        }
+
+        this.nextDirection = newDirection;
+      }
+
+      //Convert keycodes to direction//
+      let directions = {
+        37: 'left',
+        38: 'up',
+        39: 'right',
+        40: 'down'
+      };
+
+      //Adding keydown handler for directions//
+      $('body').keydown((event)=>{
+        let newDirection = directions[event.keyCode];
+        if(newDirection !== undefined){
+          snake.setDiretion(newDirection);
+        }
+      });
+
+      //Create the snake and apple objects//
+      let snake = new Snake();
+      let apple = new Apple();
+
+      //Pass to setInterval//
+      let intervalId = setInterval(()=>{
+        ctx.clearRect(0, 0, width, height);
+        drawScore();
+        snake.draw();
+        snake.move();
+        apple.draw();
+        drawBorder();
+      }, 100)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lines/Paths try it out 3</title>
+    </head>
+    <body>
+        <canvas id="canvas" height="300" width="300"></canvas>
+
+        <script>
+            var canvas = document.getElementById("canvas");
+            var ctx = canvas.getContext("2d");
+            ctx.strokeStyle = "blue";
+            ctx.lineWidth = 3;
+
+            ctx.strokeRect(60, 10, 20, 20);
+
+            ctx.beginPath();
+
+            ctx.moveTo(70,30);
+            ctx.lineTo(70, 70);
+            ctx.moveTo(70, 50);
+            ctx.lineTo(50, 35);
+            ctx.moveTo(70, 50);
+            ctx.lineTo(90, 35);
+            ctx.moveTo(70, 70);
+            ctx.lineTo(50, 120);
+            ctx.moveTo(70, 70);
+            ctx.lineTo(90, 120);
+
+            ctx.stroke();
+        </script>
+    </body>
+</html>

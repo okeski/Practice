@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Responding with the keyBoard</title>
+  </head>
+  <body>
+    <canvas id="canvas" height="400" width="400"></canvas>
+
+    <script>
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = canvas.width;
+      const height = canvas.height;
+
+      document.body.addEventListener('keydown', (event)=>{
+        console.log(event.key);
+      })
+      
+    </script>
+    
+  </body>
+</html>

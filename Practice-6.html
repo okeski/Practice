@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Navigation page</title>
+    <style>
+      body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: black;
+        min-height: 100v;
+      }
+
+      nav{
+        position: relative;
+        width: 475px;
+        height: 50px;
+        background: #222;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      nav a{
+        position: relative;
+        display: inline-block;
+        font-size: 1em;
+        font-weight: 500;
+        color: white;
+        padding: 0 23px;
+        z-index: 1;
+      }
+
+      nav span{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 95px;
+        height: 100%;
+        border-radius: 10px;
+        background: linear-gradient(45deg, #194b4f, #33fffc);
+        transition: 0.5s;
+      }
+
+      nav a:nth-child(1):hover~span{
+        left: 0px
+      }
+      nav a:nth-child(2):hover~span{
+        left: 90px
+      }
+      nav a:nth-child(3):hover~span{
+        left: 180px
+      }
+      nav a:nth-child(4):hover~span{
+        left: 275px
+      }
+      nav a:nth-child(5):hover~span{
+        left: 360px
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <a href="">Home</a>
+      <a href="">About</a>
+      <a href="">Product</a>
+      <a href>Services</a>
+      <a href="">Contact</a>
+      <span></span>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hover Active Focus</title>
+    <style>
+
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body{
+        font-family:  Verdana, sans-serif;
+        background: #f2f2f2;
+        color: #333;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
+      button{
+        height: 100px;
+        width: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #hoverBtn:hover{
+        background-color: red;
+      }
+
+      #activeBtn:active{
+        background-color: green;
+      }
+
+      #focusBtn:focus{
+        background-color: aqua;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="hoverBtn">Hover</button>
+    <button id="activeBtn">Active</button>
+    <button id="focusBtn">Focus</button>
+  </body>
+</html>

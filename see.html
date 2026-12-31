@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Canvas Snowman</title>
+  <style>
+    body {
+      background-color: lightblue; / Winter sky color /
+    }
+  </style>
+ </head>
+
+ <body>
+   <canvas id="canvas" width="500" height="500"></canvas>
+
+   <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d");
+
+      var circle = function (x, y, radius, fillCircle) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        if (fillCircle) {
+          ctx.fill();
+        } else {
+          ctx.stroke();
+        }
+      };
+
+      var drawSnowman = function (x, y) {
+        ctx.fillStyle = 'black';
+        ctx.lineWidth = 2;
+
+        // Draw snowman body
+        circle(x + 50, y + 110, 40, false); // Bottom
+        circle(x + 50, y + 70, 30, false); // Middle
+        circle(x + 50, y + 35, 20, false); // Head
+
+        // Draw eyes
+        ctx.fillStyle = "Black";
+        circle(x + 40, y + 35, 5, true);
+        circle(x + 60, y + 35, 5, true);
+
+        // Draw carrot nose
+        ctx.fillStyle = "Orange";
+        ctx.beginPath();
+        ctx.moveTo(x + 50, y + 45); // tip of the nose
+        ctx.lineTo(x + 70, y + 45); // end of the nose
+        ctx.lineTo(x + 50, y + 50); // point back
+        ctx.fill();
+
+        // Draw buttons
+        ctx.fillStyle = 'black';
+        circle(x + 50, y + 90, 5, true);
+        circle(x + 50, y + 110, 5, true);
+        circle(x + 50, y + 130, 5, true);
+        
+      };
+
+      drawSnowman(20, 20);
+      drawSnowman(120, 10);
+
+    </script>
+
+  </body>
+</html>

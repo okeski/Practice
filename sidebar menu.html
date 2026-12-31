@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sidebar Menu</title>
+    <style>
+      .container{
+        width: 250px;
+        background-color: red;
+        color: black;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar{
+        width: 120px;
+        height: 100%;
+        background-color: #1877f2;
+        padding: 20px;
+        box-sizing: border-box;
+        color: #ffff;
+        overflow: hidden;
+        border-radius: 5px 0 0 5px;
+        transition: width .75s ease;
+      }
+
+      ul li{
+        cursor: pointer;
+        padding: 10px 0;
+      }
+
+      .sidebar ul li:hover{
+        background-color: blue;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <ul>
+          <li><a href="#"></a></li>
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hover Effects</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body{
+        font-family: 'Poppins', sans-serif;
+        background: #111;
+        color: #fff;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cards{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .cards .red{
+        background-color: red;
+      }
+      .cards .blue{
+        background-color: blue;
+      }
+      .cards .green{
+        background-color: green;
+      }
+
+      .cards .card{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        height: 100px;
+        width: 250px;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        transition: 400ms;
+      }
+
+      .card p{
+        font-size: 1em;
+        font-weight: 700;
+      }
+
+      .card:hover{
+        transform: scale(1.1, 1.1);
+      }
+
+      .cards:hover .card:not(:hover){
+        transform: scale(0.9, 0.9);
+        filter: blur(10px);
+      }
+                                                              
+    </style>
+  </head>
+
+  <body>
+    <div class="cards">
+      <div class="card red">
+        <p class="tip">Hover Me</p>
+      </div>
+      <div class="card blue">
+        <p class="tip">Hover Me</p>
+      </div>
+      <div class="card green">
+        <p class="tip">Hover Me</p>
+      </div>
+    </div>
+  </body>
+</html>

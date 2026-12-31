@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Todo list styled</title>
+  </head>
+  <body>
+ 
+    <P>Todo List</P> 
+
+    <input placeholder="Todo name" class="js-input">
+
+    <input type="date" class="js-dueDate">
+
+    <button onclick="addTodo();">Add</button>
+
+    <p class="js-para"></p>
+
+    <div class="js-mydiv"></div>
+
+    <script> 
+       
+      const todoLists = [{
+        name: 'make dinner',
+        dueDate: '2022-12-22'
+      }, {
+        name: 'wash dishes',
+        dueDate: '2022-12-22'
+      }];
+  
+      renderList();
+
+      function renderList () {
+        let todolistHTML ='';
+
+        for(i=0; i<todoLists.length; i++) {
+          const todoObject = todoLists[i];
+          //const name = todoObject.name;
+          const {name, dueDate} = todoObject;
+          //const dueDate = todoObject.dueDate;
+          // Generating/creating the HTML//
+          const html = `
+            <p>
+              ${name} ${dueDate}
+              <button onclick="
+                todoLists.splice(${i}, 1);
+                renderList(); 
+              ">Delete</button>
+            </p>
+          `;
+          // to combine the html into a value//
+          todolistHTML += html; 
+          //todolistHTMl = todol istHTML + html//
+        }
+        console.log(todolistHTML);
+         // to display on the page//
+        document.querySelector('.js-mydiv')
+          .innerHTML = todolistHTML;
+      }
+
+      function addTodo() {
+        const inputElem = document.querySelector('.js-input');
+        const name = inputElem.value;
+
+        const dateInputElem = document.querySelector('.js-dueDate');
+        const dueDate = dateInputElem.value;
+
+        todoLists.push({
+          //name: name,
+          //dueDate: dueDate
+          name, dueDate
+        }); 
+        console.log(todoLists);
+         
+        // To reset textbox after adding// 
+        inputElem.value = '';
+
+        renderList();
+      }
+    </script>
+  </body>
+</html>

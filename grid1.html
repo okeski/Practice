@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Grid</title>
+    <style>
+      .con{
+        display: grid;
+        grid-template-columns: repeat(3, auto); 
+        background-color: #79c8e7;
+        border: 1px dashed black;
+        gap: 3px;
+        height: 200px;
+      }
+
+      .div-item{
+        background-color: yellow;
+        color: black;
+        text-align: center;
+        margin: 2px;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="con">
+      <div class="div-item">A</div>
+      <div class="div-item">B</div>
+      <div class="div-item">C</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Practise</title>
+  </head>
+  <body>
+    <canvas id="canvas" width="400" height="300"></canvas>
+
+    <script>
+      let canvas = document.getElementById('canvas'); 
+      let ctx = canvas.getContext('2d');
+
+      const width = canvas.width;
+      const height = canvas.height;
+
+      ctx.strokeRect(0, 0, width, height)
+
+      // Creating the Block constructor//
+      let blockSize = 10;
+      const widthInBlocks = width/blockSize;
+      const heightInBlocks = height/blockSize;
+
+      let score = 0;
+
+      // Creating the Border//
+
+      let drawBorder = function (){
+        ctx.fillStyle = 'Pink';
+        ctx.fillRect(0, 0, width, blockSize);
+        ctx.fillRect(0, 0, blockSize, height);
+        ctx.fillRect(width-blockSize, 0, blockSize, height);
+        ctx.fillRect(0, height-blockSize, width, blockSize);
+      }
+    
+      
+      // Drawing the score function//
+
+      let drawScore = function(){
+        ctx.font = '20px Courier';
+        ctx.fillStyle = 'blue';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Score: ' + score, blockSize, blockSize);
+      };
+      
+      
+      // Game over function//
+      
+      let gameOver = function(){
+        ctx.font = '40px Courier';
+        ctx.fillStyle = 'Red';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Game Over!', width/2, height/2);
+      }
+
+      drawBorder();
+      drawScore();
+      gameOver();
+    </script>
+  </body>
+</html>

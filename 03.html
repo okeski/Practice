@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Painting with mouse</title>
+  </head>
+
+  <body>
+    <canvas id="canvas" height="200" width="200"></canvas>
+
+    <script>
+      var canvas = document.getElementById('canvas');
+      var ctx = canvas.getContext('2d');
+
+      var circle = function(x, y, radius, fillCircle) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI*2, false);
+        if(fillCircle) {
+          ctx.fill();
+        } else { 
+          ctx.stroke();
+        } 
+      };
+
+      canvas.addEventListener('mousemove', (event)=>{
+
+        /*
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+        circle(mouseX, mouseY, 5);
+        */
+
+        circle(event.offsetX, event.offsetY, 4, false);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+.container{
+  display: flex;
+  width: 600px;
+  height: 200px;
+  border: 1px dashed blue;
+  justify-items: center;
+  background-color: pink;
+}
+
+.card{
+  object-fit: cover;
+  cursor: pointer;
+  transition: 0.5s ease;
+}
+
+img{
+  width: 120px;
+  height: 100%;
+}
+
+.container:hover > :not(:hover) {
+  opacity: 0.3;
+}
+
+.card:hover{
+  transform: scale(1.1);
+}
